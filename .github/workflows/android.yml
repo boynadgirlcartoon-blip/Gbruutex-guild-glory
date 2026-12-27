@@ -1,4 +1,4 @@
-name: Build BRUUTEX APK
+kname: Build BRUUTEX APK
 
 on:
   workflow_dispatch:
@@ -27,21 +27,16 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y \
-            git zip unzip build-essential \
-            python3-dev autoconf libtool \
-            pkg-config zlib1g-dev libncurses5-dev \
-            libffi-dev libssl-dev cmake \
-            libltdl-dev
+          sudo apt-get install -y git zip unzip build-essential python3-dev autoconf libtool pkg-config zlib1g-dev libncurses5-dev libffi-dev libssl-dev cmake libltdl-dev
 
       - name: Install Buildozer
         run: |
           python -m pip install --upgrade pip setuptools wheel
           python -m pip install buildozer cython==0.29.37
 
-            - name: Accept Android SDK Licenses
+      - name: Accept Android SDK Licenses
         run: |
-          yes | buildozer android update
+          yes | buildozer android update || true
 
       - name: Build APK
         run: |

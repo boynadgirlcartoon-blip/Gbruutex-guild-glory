@@ -1,4 +1,4 @@
-kname: Build BRUUTEX APK
+name: Build BRUUTEX APK
 
 on:
   workflow_dispatch:
